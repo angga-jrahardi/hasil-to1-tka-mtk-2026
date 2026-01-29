@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil TO 1 TKA Matematika 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Menggunakan ikon dari Lucide untuk fitur mata/tampilkan password -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border: 8px solid #764ba2;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto 10px auto;
+            background: #fff;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-gradient {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            transition: transform 0.2s;
+        }
+
+        .btn-gradient:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+        }
+
+        #error-msg {
+            display: none;
+            color: #e53e3e;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #718096;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Container -->
+    <div id="app" class="w-full max-w-md p-4">
+        
+        <!-- Login Form -->
+        <div id="login-section" class="glass-card p-8 fade-in">
+            <div class="text-center mb-6">
+                <!-- Header disesuaikan: Hanya nama sekolah dengan gaya estetik -->
+                <h1 class="text-2xl font-extrabold text-gray-800 uppercase tracking-tight leading-none mb-1">UPTD SMP NEGERI 2 JABUNG</h1>
+                
+                <hr class="my-5 border-indigo-100 border-t-2 w-1/2 mx-auto">
+                
+                <p class="text-gray-500 text-xs font-medium uppercase tracking-[0.2em] mb-1">Pengumuman Hasil</p>
+                <h2 class="text-lg font-bold text-indigo-700 uppercase">TO 1 TKA MATEMATIKA 2026</h2>
+            </div>
+
+            <div class="space-y-5">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">NISN (Username)</label>
+                    <input type="text" id="username" placeholder="Masukkan NISN Anda" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 outline-none transition bg-gray-50">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Password</label>
+                    <div class="input-group">
+                        <input type="password" id="password" placeholder="Masukkan NISN" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 outline-none transition bg-gray-50">
+                        <span class="toggle-password" onclick="togglePasswordVisibility()">
+                            <i data-lucide="eye" id="eye-icon" class="w-5 h-5"></i>
+                        </span>
+                    </div>
+                </div>
+                <button onclick="handleLogin()" class="w-full py-4 text-white font-bold rounded-xl btn-gradient shadow-xl tracking-widest uppercase text-sm mt-2">MASUK SISTEM</button>
+                <p id="error-msg" class="text-center font-medium">Data NISN atau Password tidak ditemukan!</p>
+            </div>
+
+            <div class="mt-8 p-4 bg-indigo-50 border-l-4 border-indigo-400 rounded-r-lg">
+                <p class="text-[11px] text-indigo-900 leading-relaxed font-medium">
+                    <span class="text-indigo-600 font-bold tracking-wider uppercase">Pemberitahuan:</span><br>
+                    Akses portal pengumuman ini akan dinonaktifkan secara otomatis pada hari <strong>Sabtu pukul 21.00 WIB</strong>.
+                </p>
+            </div>
+        </div>
+
+        <!-- Result Section (Hidden by default) -->
+        <div id="result-section" class="glass-card p-8 fade-in hidden text-center">
+            <h1 class="text-xl font-extrabold text-indigo-900 mb-6 uppercase">Nilai TO 1 TKA MATEMATIKA 2026</h1>
+            
+            <div class="score-circle">
+                <span id="display-score" class="text-6xl font-black text-indigo-950">0</span>
+                <span class="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">NILAI</span>
+            </div>
+
+            <!-- Catatan dipindahkan ke bawah lingkaran dengan warna merah estetik -->
+            <p class="text-[10px] text-red-500 mb-6 italic font-semibold">
+                *Nilai dihitung berdasarkan jumlah jawaban benar dikonversi ke skala 100.
+            </p>
+
+            <div class="bg-gray-50 border border-gray-100 rounded-2xl p-5 mb-6 text-left space-y-3">
+                <div class="flex justify-between items-center border-b border-gray-200 pb-2">
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Nama Siswa</span>
+                    <span id="display-name" class="text-sm font-bold text-gray-800 text-right"></span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Kelas / NISN</span>
+                    <span id="display-identity" class="text-sm font-bold text-gray-800"></span>
+                </div>
+            </div>
+
+            <!-- Memperbaiki fungsi klik tombol keluar agar tidak error -->
+            <button onclick="resetApp()" class="bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold py-2 px-6 rounded-full text-xs transition uppercase tracking-widest">Selesai & Keluar</button>
+        </div>
+
+        <!-- Expired Section -->
+        <div id="expired-section" class="glass-card p-10 fade-in hidden text-center">
+            <div class="w-20 h-20 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="lock" class="w-10 h-10"></i>
+            </div>
+            <h1 class="text-2xl font-black text-gray-800 mb-3 uppercase tracking-tight">Waktu Habis</h1>
+            <p class="text-gray-500 text-sm leading-relaxed mb-6 font-medium">Batas waktu akses hasil Try Out telah berakhir (Sabtu 21:00 WIB). Silakan hubungi wali kelas atau guru bidang studi.</p>
+            <div class="h-1 w-12 bg-red-400 mx-auto rounded-full"></div>
+        </div>
+    </div>
+
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Fungsi Tampilkan Password
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eye-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.setAttribute('data-lucide', 'eye');
+            }
+            // Re-render icon
+            lucide.createIcons();
+        }
+
+        // DATA SISWA UPTD SMP NEGERI 2 JABUNG
+        const studentData = [
+            {no:1, nama:"Aditya Rasya Pratama", lp:"L", kelas:"9A", nisn:"0119253836", nis:"775", nilai:17},
+            {no:2, nama:"Ahmat Hadi Qomar", lp:"L", kelas:"9A", nisn:"0108565877", nis:"776", nilai:20},
+            {no:3, nama:"Aldi Duwi Saputra", lp:"L", kelas:"9A", nisn:"0104346953", nis:"777", nilai:10},
+            {no:4, nama:"Azhira Webiana Anggraini", lp:"P", kelas:"9A", nisn:"0118689025", nis:"778", nilai:23},
+            {no:5, nama:"Bima Santoso", lp:"L", kelas:"9A", nisn:"0114687246", nis:"779", nilai:7},
+            {no:6, nama:"Bunga Calia", lp:"P", kelas:"9A", nisn:"0119912716", nis:"780", nilai:13},
+            {no:7, nama:"Denny Firmansyah", lp:"L", kelas:"9A", nisn:"0118394216", nis:"781", nilai:20},
+            {no:8, nama:"Fahri Nur Akbar", lp:"L", kelas:"9A", nisn:"0103896459", nis:"782", nilai:13},
+            {no:9, nama:"Gea Freskhia Suherlan", lp:"P", kelas:"9A", nisn:"0114902692", nis:"783", nilai:20},
+            {no:10, nama:"Joni Irawan", lp:"L", kelas:"9A", nisn:"0116635044", nis:"784", nilai:13},
+            {no:11, nama:"Kheza Marsela", lp:"P", kelas:"9A", nisn:"0107850619", nis:"785", nilai:10},
+            {no:12, nama:"Lidia Istianti", lp:"P", kelas:"9A", nisn:"0113883675", nis:"786", nilai:23},
+            {no:13, nama:"Nazril Ilham", lp:"L", kelas:"9A", nisn:"0104101828", nis:"787", nilai:10},
+            {no:14, nama:"Noval Irhamsah", lp:"L", kelas:"9A", nisn:"0115902430", nis:"788", nilai:17},
+            {no:15, nama:"Nova Sovfian", lp:"L", kelas:"9A", nisn:"0103724046", nis:"789", nilai:7},
+            {no:16, nama:"Rhenan Putra Ramadan", lp:"L", kelas:"9A", nisn:"0111049705", nis:"790", nilai:10},
+            {no:17, nama:"Samuel Christian D.S.", lp:"L", kelas:"9A", nisn:"0104972735", nis:"791", nilai:13},
+            {no:18, nama:"Selviana Dewi", lp:"P", kelas:"9A", nisn:"0107939309", nis:"792", nilai:13},
+            {no:19, nama:"Tri Nashifatul Mujayanah", lp:"P", kelas:"9A", nisn:"0104087885", nis:"793", nilai:13},
+            {no:20, nama:"Wayan Jihan Rahmawati", lp:"P", kelas:"9A", nisn:"0116770999", nis:"794", nilai:30},
+            {no:21, nama:"Meila Novitasari", lp:"P", kelas:"9A", nisn:"0113418483", nis:"795", nilai:13},
+            {no:22, nama:"AIS FAIZAH", lp:"P", kelas:"9A", nisn:"0113296662", nis:"940", nilai:17},
+            {no:23, nama:"ALFINA ZAHRA", lp:"P", kelas:"9A", nisn:"0119278484", nis:"941", nilai:30},
+            {no:24, nama:"KESYA VALEN MAURINA", lp:"P", kelas:"9A", nisn:"0112272324", nis:"942", nilai:20},
+            {no:25, nama:"SEKAR AULIA", lp:"P", kelas:"9A", nisn:"0113475555", nis:"943", nilai:17},
+            {no:26, nama:"Alfian Bayu Samudra", lp:"L", kelas:"9B", nisn:"0102151640", nis:"796", nilai:10},
+            {no:27, nama:"Bonar Christian S.", lp:"L", kelas:"9B", nisn:"0114228003", nis:"797", nilai:13},
+            {no:28, nama:"Cheisya Adellia", lp:"P", kelas:"9B", nisn:"0108151395", nis:"798", nilai:10},
+            {no:29, nama:"Dara Febriani", lp:"P", kelas:"9B", nisn:"0111193257", nis:"799", nilai:7},
+            {no:30, nama:"Dody Darmawan", lp:"L", kelas:"9B", nisn:"0108650738", nis:"800", nilai:7},
+            {no:31, nama:"Fajar Arif Setiawan", lp:"L", kelas:"9B", nisn:"0108716764", nis:"801", nilai:27},
+            {no:32, nama:"Gustha Carolan Al Ahnaf", lp:"L", kelas:"9B", nisn:"0104745889", nis:"802", nilai:17},
+            {no:33, nama:"Halena Anggraeni", lp:"P", kelas:"9B", nisn:"0101039846", nis:"803", nilai:20},
+            {no:34, nama:"Hendi Setiawan", lp:"L", kelas:"9B", nisn:"0103667015", nis:"804", nilai:10},
+            {no:35, nama:"Imelda Istiqomah", lp:"P", kelas:"9B", nisn:"0116366230", nis:"805", nilai:10},
+            {no:36, nama:"Luna Nurjanah", lp:"P", kelas:"9B", nisn:"0105114877", nis:"806", nilai:10},
+            {no:37, nama:"Niluh Dewi Margaretha", lp:"P", kelas:"9B", nisn:"0116531000", nis:"807", nilai:17},
+            {no:38, nama:"Pandu Tri Ari Aji", lp:"L", kelas:"9B", nisn:"0107239405", nis:"808", nilai:13},
+            {no:39, nama:"Parel Saputra", lp:"L", kelas:"9B", nisn:"0097075011", nis:"809", nilai:10},
+            {no:40, nama:"Radika Dwi Ramdani", lp:"L", kelas:"9B", nisn:"0119989922", nis:"810", nilai:13},
+            {no:41, nama:"Rani Wulandari Putri", lp:"P", kelas:"9B", nisn:"0101256444", nis:"811", nilai:10},
+            {no:42, nama:"Reihan Febriansyah", lp:"L", kelas:"9B", nisn:"0115585446", nis:"812", nilai:13},
+            {no:43, nama:"Rehan Widodo", lp:"L", kelas:"9B", nisn:"0118883553", nis:"813", nilai:10},
+            {no:44, nama:"Reza Saputra", lp:"L", kelas:"9B", nisn:"0109928091", nis:"814", nilai:33},
+            {no:45, nama:"Ricki Pratama", lp:"L", kelas:"9B", nisn:"0116982982", nis:"815", nilai:20},
+            {no:46, nama:"Safiqul Azam Haditiya", lp:"L", kelas:"9B", nisn:"0104682128", nis:"816", nilai:30},
+            {no:47, nama:"Silvara Septiana", lp:"P", kelas:"9B", nisn:"0114833374", nis:"817", nilai:7},
+            {no:48, nama:"Wayan Andika", lp:"P", kelas:"9B", nisn:"0101105438", nis:"818", nilai:13},
+            {no:49, nama:"Rafael Randyka Pratama", lp:"L", kelas:"9B", nisn:"0105931050", nis:"819", nilai:13},
+            {no:50, nama:"Galih Ilham Saputra", lp:"L", kelas:"9B", nisn:"0117026281", nis:"820", nilai:27}
+        ];
+
+        // CEK WAKTU AKSES
+        function checkAccess() {
+            const now = new Date();
+            const day = now.getDay(); // 0: Minggu, 6: Sabtu
+            const hour = now.getHours();
+
+            // Batas Sabtu (6) Jam 21 (9 PM)
+            if (day === 0 || (day === 6 && hour >= 21)) {
+                document.getElementById('login-section').classList.add('hidden');
+                document.getElementById('expired-section').classList.remove('hidden');
+                return false;
+            }
+            return true;
+        }
+
+        window.onload = checkAccess;
+
+        // Fungsi Reset Aplikasi (Pengganti location.reload() agar tidak error)
+        function resetApp() {
+            document.getElementById('result-section').classList.add('hidden');
+            document.getElementById('login-section').classList.remove('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('display-score').innerText = '0';
+        }
+
+        function handleLogin() {
+            if (!checkAccess()) return;
+
+            const userIn = document.getElementById('username').value.trim();
+            const passIn = document.getElementById('password').value.trim();
+            const error = document.getElementById('error-msg');
+
+            const student = studentData.find(s => s.nisn === userIn && s.nisn === passIn);
+
+            if (student) {
+                error.style.display = 'none';
+                showResult(student);
+            } else {
+                error.style.display = 'block';
+                const loginCard = document.getElementById('login-section');
+                loginCard.classList.add('shake');
+                setTimeout(() => loginCard.classList.remove('shake'), 500);
+            }
+        }
+
+        function showResult(student) {
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('result-section').classList.remove('hidden');
+
+            document.getElementById('display-name').innerText = student.nama;
+            document.getElementById('display-identity').innerText = student.kelas + " / " + student.nisn;
+            
+            let currentVal = 0;
+            const target = student.nilai;
+            const duration = 1000;
+            const stepTime = Math.abs(Math.floor(duration / target));
+            
+            const timer = setInterval(() => {
+                if (target === 0) {
+                    document.getElementById('display-score').innerText = 0;
+                    clearInterval(timer);
+                    return;
+                }
+                currentVal++;
+                document.getElementById('display-score').innerText = currentVal;
+                if (currentVal >= target) {
+                    clearInterval(timer);
+                    document.getElementById('display-score').innerText = target;
+                }
+            }, stepTime || 100);
+        }
+
+        // CSS untuk animasi shake
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .shake {
+                animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+                transform: translate3d(0, 0, 0);
+            }
+            @keyframes shake {
+                10%, 90% { transform: translate3d(-1px, 0, 0); }
+                20%, 80% { transform: translate3d(2px, 0, 0); }
+                30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+                40%, 60% { transform: translate3d(4px, 0, 0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
